@@ -1,0 +1,303 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Uddannelsesstatistik API",
+    "description": "<p>Uddannelsesstatistik.dk er Børne- og Undervisningsministeriets primære kanal for data og statistik inden for ministeriets ressortområde. \r\nHer kan offentligheden tilgå data og statistikker inden for en lang række områder relateret til undervisning, eksempelvis karaktergennemsnit, optagelser, trivselsmålinger på uddannelsesinstitutionerne og meget mere.  \r\nEn lang række rapporter stilles til rådighed for offentligheden, og kan tilgås uden login. De kan frit benyttes uden nogen form for begrænsning. \r\nDesuden stilles en række særlige rapporter og data til rådighed for personer med en berettigelse. Eksempelvis kan en skoleleder tilgå mere data og viden om sin egen skole. \r\nDisse data og rapporter kræver login, før de er tilgængelige.</p>\r\n<p>Som et supplement hertil kan data også tilgås via dette API, hvor der er let adgang til de underliggende data. \r\nHerved kan data hentes og anvendes i egne løsninger, og der kan opsættes integrationer som løbende henter og opdaterer data i egne løsninger.</p>\r\n\r\n## Eksempler\r\n\r\nEksempler på anvendelsen af API'et og data kan findes her.\r\n<a href='#'>Power BI eksempel</a>\r\n\r\n## Få adgang til data\r\n\r\nFor at kunne hente data fra API'et skal en API nøgle anvendes. \r\nNøglerne bestilles ved at registrere sig hos Styrelsen for IT og læring. \r\nRegistreringen er fuldstændig gratis og tager ikke lang tid.<br>\r\nLæs mere om hvordan du bestiller en API nøgle her: <a href='/'>Få adgang til API'et</a>\r\n",
+    "version": "v1"
+  },
+  "paths": {
+    "/Api/v1/skema": {
+      "post": {
+        "tags": [
+          "Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchemaModel"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchemaModel"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchemaModel"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/Api/v1/statistik": {
+      "post": {
+        "tags": [
+          "Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DataModel"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DataModel"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DataModel"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/Metadata/v1/DCAT-AP-DK": {
+      "get": {
+        "tags": [
+          "Metadata"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DataModel": {
+        "required": [
+          "detaljering",
+          "emne",
+          "nøgletal",
+          "område",
+          "underemne"
+        ],
+        "type": "object",
+        "properties": {
+          "område": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "emne": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "underemne": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "nøgletal": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "detaljering": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "filtre": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "tomme_rækker": {
+            "type": "boolean",
+            "default": false
+          },
+          "indlejret": {
+            "type": "boolean",
+            "default": false
+          },
+          "formattering": {
+            "type": "string",
+            "default": "json",
+            "nullable": true
+          },
+          "side": {
+            "maximum": 100000,
+            "minimum": 0,
+            "type": "integer",
+            "format": "int32",
+            "default": 1
+          },
+          "side_størrelse": {
+            "maximum": 100000,
+            "minimum": 0,
+            "type": "integer",
+            "format": "int32",
+            "default": 100000
+          }
+        },
+        "additionalProperties": false
+      },
+      "SchemaModel": {
+        "type": "object",
+        "properties": {
+          "område": {
+            "type": "string",
+            "nullable": true
+          },
+          "emne": {
+            "type": "string",
+            "nullable": true
+          },
+          "emne_filter": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "underemne": {
+            "type": "string",
+            "nullable": true
+          },
+          "detalje": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "apiKey",
+        "description": "JWT autorisering ved brug af Bearer token",
+        "name": "Authorization",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ]
+}

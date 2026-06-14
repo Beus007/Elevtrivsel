@@ -1,0 +1,52 @@
+{
+  "område": "GS",
+  "emne": "TRIV",
+  "underemne": "TRIVSP",
+  "nøgletal": [
+     "Antal svar",
+     "Svarfordeling"
+  ],
+  "detaljering": [
+     "[Institution].[Afdelingsnummer]",
+     "[Institution].[Institutionsnummer]",
+     "[Klassetrin].[Klassetrin]",
+     "[Skoleår].[Skoleår]",
+     "[Spørgsmål].[Spørgsmål]",
+     "[Svar].[Svar]"
+  ],
+  "filtre": {
+     "[Klassetrin].[Klassetrin]": [
+        "4. klassetrin",
+        "5. klassetrin",
+        "6. klassetrin",
+        "7. klassetrin",
+        "8. klassetrin"
+     ],
+     "[Skoleår].[Skoleår]": [
+        "2014/2015",
+        "2015/2016",
+        "2016/2017",
+        "2017/2018",
+        "2018/2019",
+        "2019/2020",
+        "2020/2021",
+        "2021/2022",
+        "2022/2023",
+        "2023/2024",
+        "2024/2025"
+     ],
+     "[Spørgsmål].[Spørgsmål]": [
+        "Andre elever accepterer mig, som jeg er.",
+        "Er du blevet mobbet i dette skoleår?",
+        "Er du glad for din skole?",
+        "Føler du dig ensom?",
+        "Hvor tit har du ondt i hovedet?",
+        "Hvor tit har du ondt i maven?",
+        "Jeg føler, at jeg hører til på min skole."
+     ]
+  },
+  "indlejret": false,
+  "tomme_rækker": false,
+  "formattering": "csv",
+  "side": 1
+}
